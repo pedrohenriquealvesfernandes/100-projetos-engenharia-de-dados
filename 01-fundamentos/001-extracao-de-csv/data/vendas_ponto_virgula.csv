@@ -1,0 +1,5 @@
+data;loja;sku;quantidade;valor
+10/05/2024;Loja Curitiba;SKU-CAFE-250;2;19.90
+10/05/2024;Loja Recife;SKU-PAO;4;8.00
+data-invalida;Loja Manaus;SKU-CAFE-250;1;12.00
+11/05/2024;Loja Centro;SKU-LEITE;3;12.50

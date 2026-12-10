@@ -1,0 +1,2 @@
+{"event_id": "evt-01", "name": "produto_visto", "occurred_at": "2024-07-01T14:32:00-03:00", "user_id": "usr-1001"}
+{"event_id": "evt-02", "name": "pedido_iniciado", "occurred_at": "2024-07-01T14:40:00-03:00", "user_id": "usr-1001"}

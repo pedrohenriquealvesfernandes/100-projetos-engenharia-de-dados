@@ -79,7 +79,27 @@ def to_jsonl(events: list[list[dict[str, str]]]) -> str:
     return "".join(json.dumps(event, ensure_ascii=False, sort_keys=True) + "\n" for event in events)
 
 def atomic_write_text(path: Path, content: str) -> None:
-    pass
+# Cria o diretório onde o arquivo será armazenado, caso ele ainda não exista.
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # O tempfile.mkstemp() cria um arquivo temporário com um nome único.
+    descriptor, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.name}.",
+        suffix=".tmp",
+        dir=path.parent,
+    )
+    # Transforma o caminho do arquivo temporário em um objeto Path, isso permite utilizar o método exists() e unlink()
+    temporary = Path(temporary_name)
+    try:
+        # Transforma o identificador numérico (descriptor) em um objeto de arquivo que pode ser manipulado pelo Python.
+        with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    except Exception:
+        if temporary.exists():
+            temporary.unlink()
+        raise
 
 def build_summary(accepted: list[dict[str, str]], rejected: list[dict[str, Any]], source_kind: str) -> dict[str, Any]:
     return {
@@ -92,11 +112,4 @@ def build_summary(accepted: list[dict[str, str]], rejected: list[dict[str, Any]]
 
 def detect_source_kind(raw: str) -> str:
     return "json" if raw.strip().startswith("[") else "jsonl"
-
-
-    
-
-data = Path("C:/Users/Pedro/Desktop/ESTUDOS/ANALISE_ENGENHARIA_DADOS/PROJETOS/100-projetos-engenharia-de-dados/01-fundamentos/002-json-e-jsonl/data/eventos.json")
-teste = load_events(data.read_text())
-print(to_jsonl(teste))
 

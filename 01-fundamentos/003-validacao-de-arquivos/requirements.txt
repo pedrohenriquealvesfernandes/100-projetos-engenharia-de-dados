@@ -1,0 +1,1 @@
+# Sem dependências de terceiros. O projeto usa apenas a biblioteca padrão.
